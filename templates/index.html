@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask & SQLite</title>
+</head>
+<body>
+    <h1>User List</h1>
+
+    <form action="/add" method="POST">
+        <input type="text" name="name" placeholder="Enter Name" required>
+        <input type="email" name="email" placeholder="Enter Email" required>
+        <button type="submit">Add User</button>
+    </form>
+
+    <h2>Users:</h2>
+    <ul>
+        {% for User in Users %}
+            <li>{{user.name}}-{{user.email}}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
